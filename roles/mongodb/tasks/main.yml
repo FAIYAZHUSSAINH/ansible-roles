@@ -45,3 +45,31 @@
     name: "{{ mongodb_service }}"
     state: started
     enabled: true
+
+- name: Configure MongoDB
+  ansible.builtin.template:
+    src: mongod.conf.j2
+    dest: /etc/mongod.conf
+    owner: root
+    group: root
+    mode: '0644'
+    backup: true
+  notify: Restart MongoDB
+
+- name: Apply configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: Verify MongoDB
+  ansible.builtin.command:
+    argv:
+      - mongosh
+      - --quiet
+      - --port
+      - "{{ mongodb_port | string }}"
+      - --eval
+      - "db.runCommand({ping: 1})"
+  register: mongodb_ping
+  changed_when: false
+  until: mongodb_ping.rc == 0
+  retries: 10
+  delay: 2

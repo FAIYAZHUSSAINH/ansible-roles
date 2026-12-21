@@ -1,0 +1,24 @@
+---
+namespace: faiyazhussainh
+name: infrastructure
+version: 1.0.0
+
+readme: README.md
+
+authors:
+  - Faiyaz Hussain
+
+description: Reusable Ansible infrastructure roles
+
+repository: https://github.com/FAIYAZHUSSAINH/ansible-roles
+
+dependencies:
+  community.general: "*"
+  ansible.posix: "*"
+
+build_ignore:
+  - inventory
+  - inventory/*
+  - ansible.cfg
+  - requirements.yml
+  - .gitignore
