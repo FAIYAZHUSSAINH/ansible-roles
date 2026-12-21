@@ -1,0 +1,21 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: "{{ nginx_package }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configure Nginx web page
+  ansible.builtin.copy:
+    content: "{{ nginx_page_content }}\n"
+    dest: "{{ nginx_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Start and enable Nginx
+  ansible.builtin.service:
+    name: "{{ nginx_service }}"
+    state: started
+    enabled: true
