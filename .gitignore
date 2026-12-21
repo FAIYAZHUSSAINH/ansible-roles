@@ -1,0 +1,8 @@
+*.retry
+*.log
+*.pem
+*.key
+.env
+.vault_pass
+__pycache__/
+.vscode/
