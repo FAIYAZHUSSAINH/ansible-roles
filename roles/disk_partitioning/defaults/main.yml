@@ -13,3 +13,4 @@ lv_size: 5G
 
 filesystem_type: ext4
 mount_point: /data
+boot_disk_device: "/dev/disk/by-id/google-{{ inventory_hostname }}"

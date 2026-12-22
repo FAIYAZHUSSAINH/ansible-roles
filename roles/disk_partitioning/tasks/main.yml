@@ -27,7 +27,7 @@
 
 - name: Resolve boot disk
   ansible.builtin.command:
-    cmd: readlink -f /dev/disk/by-id/google-managed-node
+    cmd: readlink -f "{{ boot_disk_device }}"
   register: boot_disk
   changed_when: false
 
@@ -88,3 +88,4 @@
     fstype: "{{ filesystem_type }}"
     opts: defaults
     state: mounted
+
