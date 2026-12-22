@@ -43,7 +43,10 @@
 - name: Execute pending handlers
   ansible.builtin.meta: flush_handlers
 
-- name: Verify website
+- name: Verify website endpoints
   ansible.builtin.uri:
-    url: "http://localhost:{{ nginx_port }}/health.txt"
+    url: "http://localhost:{{ nginx_port }}{{ item }}"
     status_code: 200
+  loop:
+    - /
+    - /health.txt
